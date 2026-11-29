@@ -56,11 +56,11 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 | Proprietary Binaries in Published Image | `None (0)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per track) | `2025: 37.8 MB, 2022: 37.9 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published digest (`latest` / `2025-latest`) | `dgcosenza/mssql-fts@sha256:a8e1426ea6403244c22f7da71c58526a938191b9a63432572636d14642beb384` |
-| GHCR mirror (`latest` / `2025-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:a8e1426ea6403244c22f7da71c58526a938191b9a63432572636d14642beb384` |
-| Published digest (`2022-latest`) | `dgcosenza/mssql-fts@sha256:1e71799532ebbf6aa1f8263426cfe8b78ed8d201e3a7b97e7c8603a9eb8e9114` |
-| GHCR mirror (`2022-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:1e71799532ebbf6aa1f8263426cfe8b78ed8d201e3a7b97e7c8603a9eb8e9114` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published digest (`latest` / `2025-latest`) | `dgcosenza/mssql-fts@sha256:d391d6337d9f5131392c8f1be083e4584b52d90a487b9489a8307341a4e33565` |
+| GHCR mirror (`latest` / `2025-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:d391d6337d9f5131392c8f1be083e4584b52d90a487b9489a8307341a4e33565` |
+| Published digest (`2022-latest`) | `dgcosenza/mssql-fts@sha256:f07ee09c310d042022cbba5c6f9c54f877c4f8e95ef546ad279a302d6fc833aa` |
+| GHCR mirror (`2022-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:f07ee09c310d042022cbba5c6f9c54f877c4f8e95ef546ad279a302d6fc833aa` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (0 upstream-unfixed) |
 
