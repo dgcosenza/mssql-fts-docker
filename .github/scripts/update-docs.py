@@ -62,12 +62,14 @@ def build_readme_block(meta: dict, bullets: list[str]) -> str:
     ghcr = meta.get("ghcr_digest") or ""
     if ghcr:
         rows.append(f"| GHCR mirror (`latest` / `2025-latest`) | `{ghcr}` |")
+        rows.append(f"| GitLab mirror (`latest` / `2025-latest`) | `{ghcr.replace('ghcr.io/dgcosenza/', 'registry.gitlab.com/dgcosenza/containers/')}` |")
     digest_2022 = meta.get("image_digest_2022") or ""
     if digest_2022:
         rows.append(f"| Published digest (`2022-latest`) | `{digest_2022}` |")
     ghcr_2022 = meta.get("ghcr_digest_2022") or ""
     if ghcr_2022:
         rows.append(f"| GHCR mirror (`2022-latest`) | `{ghcr_2022}` |")
+        rows.append(f"| GitLab mirror (`2022-latest`) | `{ghcr_2022.replace('ghcr.io/dgcosenza/', 'registry.gitlab.com/dgcosenza/containers/')}` |")
     if meta.get("signed"):
         rows.append("| Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |")
     fixable = meta.get("fixable_critical_high", 0)
@@ -144,10 +146,10 @@ def update_changelog(
             f"({len(meta.get('unfixed_cves') or [])} upstream-unfixed)."
         )
     if digest:
-        entry_lines.append(f"- Published 2025/latest digest (Docker Hub + GHCR): `{digest}` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).")
+        entry_lines.append(f"- Published 2025/latest digest (Docker Hub + GHCR + GitLab): `{digest}` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).")
     digest_2022 = meta.get("image_digest_2022") or ""
     if digest_2022:
-        entry_lines.append(f"- Published 2022-latest digest (Docker Hub + GHCR): `{digest_2022}`.")
+        entry_lines.append(f"- Published 2022-latest digest (Docker Hub + GHCR + GitLab): `{digest_2022}`.")
     entry_block = "\n".join(entry_lines)
 
     date_section_re = re.compile(
