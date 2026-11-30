@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/mssql-fts-docker?logo=github)](https://github.com/dgcosenza/mssql-fts-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/mssql-fts?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/mssql-fts)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/mssql-fts/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/mssql-fts)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker/pkgs/container/mssql-fts)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker/pkgs/container/mssql-fts)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-Proprietary--EULA-orange?logo=opensourceinitiative&logoColor=white)](https://www.microsoft.com/licensing/product-terms)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/mssql-fts-docker?logo=github)](https://github.com/dgcosenza/mssql-fts-docker/issues)
@@ -35,6 +35,7 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 
 - **Docker Hub:** [`dgcosenza/mssql-fts`](https://hub.docker.com/r/dgcosenza/mssql-fts)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/mssql-fts`](https://github.com/dgcosenza/mssql-fts-docker/pkgs/container/mssql-fts) (identical signed digest per track)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/mssql-fts`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/mssql-fts-docker`](https://github.com/dgcosenza/mssql-fts-docker)
 - **Upstream Software:** [Microsoft SQL Server on Linux](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-overview) (`Proprietary` — fetched directly by end users from `packages.microsoft.com` after accepting the EULA, **not** bundled)
 
@@ -59,8 +60,10 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 | Last verified build (UTC) | `2026-11-30` |
 | Published digest (`latest` / `2025-latest`) | `dgcosenza/mssql-fts@sha256:56a5f32977ec9736c332e9db70372ed82be502babb2737c93d41682d54e19523` |
 | GHCR mirror (`latest` / `2025-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:56a5f32977ec9736c332e9db70372ed82be502babb2737c93d41682d54e19523` |
+| GitLab mirror (`latest` / `2025-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:56a5f32977ec9736c332e9db70372ed82be502babb2737c93d41682d54e19523` |
 | Published digest (`2022-latest`) | `dgcosenza/mssql-fts@sha256:8595afa4f628548247a14202389165b6996f029c8ff3ca087cd29c0d39894385` |
 | GHCR mirror (`2022-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:8595afa4f628548247a14202389165b6996f029c8ff3ca087cd29c0d39894385` |
+| GitLab mirror (`2022-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:8595afa4f628548247a14202389165b6996f029c8ff3ca087cd29c0d39894385` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (0 upstream-unfixed) |
 
