@@ -35,7 +35,7 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 
 - **Docker Hub:** [`dgcosenza/mssql-fts`](https://hub.docker.com/r/dgcosenza/mssql-fts)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/mssql-fts`](https://github.com/dgcosenza/mssql-fts-docker/pkgs/container/mssql-fts) (identical signed digest per track)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/mssql-fts`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/mssql-fts`](https://gitlab.com/dgcosenza/containers/container_registry/13089869) (identical signed digest)
 - **Source Repository:** [`dgcosenza/mssql-fts-docker`](https://github.com/dgcosenza/mssql-fts-docker)
 - **Upstream Software:** [Microsoft SQL Server on Linux](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-overview) (`Proprietary` — fetched directly by end users from `packages.microsoft.com` after accepting the EULA, **not** bundled)
 
@@ -78,7 +78,7 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 
 ## Supported Tags & Tag Policy
 
-Identical signed OCI digests are published to **Docker Hub** (`dgcosenza/mssql-fts`) and **GHCR** (`ghcr.io/dgcosenza/mssql-fts`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/mssql-fts-docker/releases):
+Identical signed OCI digests are published to **Docker Hub** (`dgcosenza/mssql-fts`), **GHCR** (`ghcr.io/dgcosenza/mssql-fts`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/mssql-fts`), accompanied by an automated signed [GitHub Release](https://github.com/dgcosenza/mssql-fts-docker/releases):
 
 | Tag | Track / Base OS | Policy | Description |
 | --- | --- | --- | --- |
@@ -97,6 +97,8 @@ Identical signed OCI digests are published to **Docker Hub** (`dgcosenza/mssql-f
 image: dgcosenza/mssql-fts:2025-latest@sha256:<digest>
 # or via GitHub Container Registry (identical digest):
 image: ghcr.io/dgcosenza/mssql-fts:2025-latest@sha256:<digest>
+# or via GitLab Container Registry (identical digest):
+image: registry.gitlab.com/dgcosenza/containers/mssql-fts:2025-latest@sha256:<digest>
 ```
 
 
@@ -233,7 +235,7 @@ Runs `/opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1,${MSSQL_TCP_PORT} -U sa -C -l 5
 
 ## Supply-Chain Verification
 
-Every published digest on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -244,6 +246,8 @@ cosign verify \
   ghcr.io/dgcosenza/mssql-fts:latest
 
 # Identical digest on Docker Hub: replace ghcr.io/dgcosenza/mssql-fts:latest with dgcosenza/mssql-fts:latest
+
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/mssql-fts:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/mssql-fts:latest)
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations
@@ -296,7 +300,7 @@ docker buildx build --platform linux/amd64 --load \
 1. **Preflight & resolve:** Public-content check, Hadolint, Gitleaks; queries `packages.microsoft.com` for SQL Server 2025/2022 CUs, `mssql-tools18`, and `ubuntu:{24.04,22.04}` base digests.
 2. **No-cache rebuild & gates:** Daily `--no-cache` build on `linux/amd64`, Syft SPDX/CycloneDX SBOMs, Dive >=95%, Trivy + Grype (0 fixable CVEs of any severity), SARIF upload.
 3. **Live FTS smoke test ([`tests/smoke.sh`](https://github.com/dgcosenza/mssql-fts-docker/blob/main/tests/smoke.sh)):** Asserts zero baked Microsoft binaries, EULA guard, live GPG-verified install, non-root `mssql` (`10001`), healthcheck, and Full-Text `CONTAINS` query.
-4. **Publish & attest:** Mirrors identical signed digests for `2025` and `2022` tracks to GHCR, Docker Hub, and configured secondary registries; Cosign OIDC signatures + SBOM attestations + SLSA L3 + signed GitHub Release.
+4. **Publish & attest:** Mirrors identical signed digests for `2025` and `2022` tracks to GHCR, Docker Hub, and GitLab Container Registry; Cosign OIDC signatures + SBOM attestations + SLSA L3 + signed GitHub Release.
 5. **Docs sync & alerts:** Bot-updates `versions.json`, README versions, `CHANGELOG.md`, and Docker Hub overview; manages a single `ci-failure` issue.
 
 
