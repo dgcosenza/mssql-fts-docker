@@ -3,9 +3,9 @@
   "upstream_name": "Microsoft SQL Server + Full-Text Search (runtime-fetched)",
   "upstream_license": "Proprietary-EULA",
   "packaging_license": "MIT",
-  "upstream_version": "17.0.5065.9",
+  "upstream_version": "17.0.5075.4",
   "upstream_commit": "",
-  "changelog_version": "17.0.5065.9",
+  "changelog_version": "17.0.5075.4",
   "architectures": [
     "linux/amd64"
   ],
@@ -17,20 +17,20 @@
   "slsa_provenance": true,
   "components": {
     "2025 Track Base OS": "Ubuntu 24.04 (noble)",
-    "2025 Track Tested CU (runtime-fetched)": "17.0.5065.9-3",
+    "2025 Track Tested CU (runtime-fetched)": "17.0.5075.4-4",
     "2022 Track Base OS": "Ubuntu 22.04 (jammy)",
-    "2022 Track Tested CU (runtime-fetched)": "16.0.4315.2-1",
+    "2022 Track Tested CU (runtime-fetched)": "16.0.4335.5-4",
     "Client Tools (runtime-fetched)": "mssql-tools18 18.7.1.1-1",
     "Proprietary Binaries in Published Image": "None (0)"
   },
   "base_image": "ubuntu:24.04",
   "base_digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391",
-  "build_date": "2026-12-08",
-  "built_at_utc": "2026-12-08T17:05:52Z",
-  "image_digest": "dgcosenza/mssql-fts@sha256:9241ff758978623a63dfee09995cdc832bddb7d9795b12c6db8f2a997872994f",
-  "ghcr_digest": "ghcr.io/dgcosenza/mssql-fts@sha256:9241ff758978623a63dfee09995cdc832bddb7d9795b12c6db8f2a997872994f",
-  "image_digest_2022": "dgcosenza/mssql-fts@sha256:eb277df423c0c79cecfe7beb4c04af03d793461b59eb2057aaab18c102a179a1",
-  "ghcr_digest_2022": "ghcr.io/dgcosenza/mssql-fts@sha256:eb277df423c0c79cecfe7beb4c04af03d793461b59eb2057aaab18c102a179a1",
+  "build_date": "2026-12-09",
+  "built_at_utc": "2026-12-09T19:20:56Z",
+  "image_digest": "dgcosenza/mssql-fts@sha256:62f417e38cf2edc433a746c5ff3ef68d4aa96383e3c3399da15fd38eb178e41d",
+  "ghcr_digest": "ghcr.io/dgcosenza/mssql-fts@sha256:62f417e38cf2edc433a746c5ff3ef68d4aa96383e3c3399da15fd38eb178e41d",
+  "image_digest_2022": "dgcosenza/mssql-fts@sha256:ff8af9c38b6f7e95ba7bed862a61dd6ed0432d22a40c26b284b7e7a4e42b0d09",
+  "ghcr_digest_2022": "ghcr.io/dgcosenza/mssql-fts@sha256:ff8af9c38b6f7e95ba7bed862a61dd6ed0432d22a40c26b284b7e7a4e42b0d09",
   "fixable_critical_high": 0,
   "unfixed_cves": []
 }
