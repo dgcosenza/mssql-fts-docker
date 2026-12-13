@@ -21,9 +21,8 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
   - **Primary track version changed:** `no`
   - **Proprietary binaries in published image:** `None (0)` — packages are downloaded and GPG-verified at container startup after `ACCEPT_EULA=Y`.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (0 upstream-unfixed).
-- Published 2025/latest digest (Docker Hub + GHCR + GitLab): `dgcosenza/mssql-fts@sha256:3e3dc7983a8c5330d17cb030ebcf040363ac134f9b323e78f0396e85062df57c` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-- Published 2022-latest digest (Docker Hub + GHCR + GitLab): `dgcosenza/mssql-fts@sha256:603fb603855decc8e9e2af51494600ab617d100d43a0a8b23961885b743ec320`.
-
+- Published 2025/latest digest (Docker Hub + GHCR + GitLab): `dgcosenza/mssql-fts@sha256:10522994bb683a000a813a5616d0faeb72a173d3ae7c69a0400c266805174557` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+- Published 2022-latest digest (Docker Hub + GHCR + GitLab): `dgcosenza/mssql-fts@sha256:ac5a07ca8a40fb7796a0601d1606e83fd06d58fe7dd9456178e7aa373ac596dd`.
 ---
 
 ## [17.0.5075.4] — 2026-12-12
