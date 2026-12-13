@@ -30,7 +30,7 @@ echo "PASS: Zero proprietary Microsoft binaries baked into image."
 
 echo "==> [2/7] Verify EULA refusal negative check"
 EULA_OUT="$(docker run --rm "$IMAGE" 2>&1 || true)"
-printf '%s\n' "$EULA_OUT" | grep -qi "EULA" || { echo "FAIL: missing EULA refusal message" >&2; exit 1; }
+grep -qi "EULA" <<< "$EULA_OUT" || { echo "FAIL: missing EULA refusal message" >&2; exit 1; }
 echo "PASS: Container refuses to download or start without ACCEPT_EULA=Y."
 
 echo "==> [3/7] Start container with ACCEPT_EULA=Y and ephemeral random SA password"
@@ -85,7 +85,7 @@ if printf '%s\n' "$PROCS" | awk '$2 ~ /sqlservr/ && $1 != 10001 { found=1 } END 
   echo "FAIL: sqlservr is not running as UID 10001!" >&2
   exit 1
 fi
-printf '%s\n' "$PROCS" | grep -q "sqlservr" || { echo "FAIL: sqlservr process not found" >&2; exit 1; }
+grep -q "sqlservr" <<< "$PROCS" || { echo "FAIL: sqlservr process not found" >&2; exit 1; }
 docker exec "$CID" /usr/local/bin/mssql-fts-healthcheck
 echo "PASS: sqlservr running as UID 10001 and healthcheck succeeded."
 
@@ -93,7 +93,7 @@ echo "==> [6/7] Verify Full-Text Search installed, catalog/index creation, and C
 docker exec -e SQLCMDPASSWORD="$SA_PW" "$CID" /opt/mssql-tools18/bin/sqlcmd \
   -S 127.0.0.1,1433 -U sa -C -b -h -1 \
   -Q "SET NOCOUNT ON; SELECT FULLTEXTSERVICEPROPERTY('IsFullTextInstalled');" \
-  | tr -d '[:space:]' | grep -qx "1"
+  | tr -d '[:space:]' | grep -x "1" >/dev/null
 echo "PASS: FULLTEXTSERVICEPROPERTY('IsFullTextInstalled') = 1."
 
 docker exec -e SQLCMDPASSWORD="$SA_PW" "$CID" /opt/mssql-tools18/bin/sqlcmd \

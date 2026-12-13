@@ -35,7 +35,7 @@ fi
 need_install=0
 if [ ! -x /opt/mssql/bin/sqlservr ] || [ ! -x /opt/mssql-tools18/bin/sqlcmd ]; then
   need_install=1
-elif ! dpkg-query -W -f='${Status}' mssql-server-fts 2>/dev/null | grep -q "install ok installed"; then
+elif ! dpkg-query -W -f='${Status}' mssql-server-fts 2>/dev/null | grep "install ok installed" >/dev/null; then
   need_install=1
 fi
 

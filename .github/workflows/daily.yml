@@ -351,6 +351,34 @@ jobs:
             IMAGE_REVISION=${{ github.sha }}
             IMAGE_SOURCE=https://github.com/${{ github.repository }}
 
+      - name: Verify pushed GHCR digest matches scanned image (SQL Server ${{ matrix.track }})
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          TRACK: ${{ matrix.track }}
+          DIGEST: ${{ steps.push_digest.outputs.digest }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          IMG="${IMAGE_NAME}:ci-candidate-${TRACK}"
+          SCANNED_ID="$(docker image inspect --format='{{.Id}}' "$IMG")"
+          SCANNED_LAYERS="$(docker image inspect --format='{{json .RootFS.Layers}}' "$IMG" | jq -c '.')"
+          MANIFEST="$(docker buildx imagetools inspect --raw "ghcr.io/${IMAGE_NAME}@${DIGEST}")"
+          PUSHED_CONFIG="$(printf '%s' "$MANIFEST" | jq -r '.config.digest // empty')"
+          test -n "$PUSHED_CONFIG"
+          GHCR_BEARER="$(curl -fsSL -u "${GHCR_USER}:${GHCR_TOKEN}" "https://ghcr.io/token?service=ghcr.io&scope=repository:${IMAGE_NAME}:pull" | jq -r '.token')"
+          PUSHED_LAYERS="$(curl -fsSL -H "Authorization: Bearer ${GHCR_BEARER}" "https://ghcr.io/v2/${IMAGE_NAME}/blobs/${PUSHED_CONFIG}" | jq -c '.rootfs.diff_ids')"
+          echo "Scanned local image ID: ${SCANNED_ID}"
+          echo "Pushed config digest:   ${PUSHED_CONFIG}"
+          echo "Scanned RootFS diffIDs: ${SCANNED_LAYERS}"
+          echo "Pushed  RootFS diffIDs: ${PUSHED_LAYERS}"
+          if [ -z "$SCANNED_LAYERS" ] || [ "$SCANNED_LAYERS" = "null" ] || [ "$SCANNED_LAYERS" != "$PUSHED_LAYERS" ]; then
+            echo "ERROR: Pushed GHCR rootfs layers differ from the scanned local image!" >&2
+            exit 1
+          fi
+          echo "==> Cryptographic parity verified: pushed GHCR manifest ${DIGEST} matches scanned RootFS diff_ids."
+
       - name: Record per-track metadata
         shell: bash
         env:
@@ -449,7 +477,7 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Tag GHCR manifests and mirror identical digests to Docker Hub
+      - name: Stage GHCR manifests by commit tag and mirror to Docker Hub (pre-signing)
         id: tags
         shell: bash
         env:
@@ -467,25 +495,15 @@ jobs:
           DATE_2025="${V2025}-${BDATE}"
           DATE_2022="${V2022}-${BDATE}"
 
-          for t in latest 2025-latest 2025 "${V2025}" "${DATE_2025}" "${SHA_TAG}"; do
-            crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "$t"
-          done
-          for t in 2022-latest 2022 "${V2022}" "${DATE_2022}"; do
-            crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "$t"
-          done
+          crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "${SHA_TAG}"
+          crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "2022-${SHA_TAG}"
 
           if [ "$HUB_ENABLED" = "true" ]; then
-            crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "index.docker.io/${IMAGE_NAME}:latest"
-            for t in 2025-latest 2025 "${V2025}" "${DATE_2025}" "${SHA_TAG}"; do
-              crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2025}" "$t"
-            done
-            test "$(crane digest "index.docker.io/${IMAGE_NAME}:latest")" = "${DIG_2025}"
+            crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "index.docker.io/${IMAGE_NAME}:${SHA_TAG}"
+            test "$(crane digest "index.docker.io/${IMAGE_NAME}:${SHA_TAG}")" = "${DIG_2025}"
 
-            crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "index.docker.io/${IMAGE_NAME}:2022-latest"
-            for t in 2022 "${V2022}" "${DATE_2022}"; do
-              crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2022}" "$t"
-            done
-            test "$(crane digest "index.docker.io/${IMAGE_NAME}:2022-latest")" = "${DIG_2022}"
+            crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "index.docker.io/${IMAGE_NAME}:2022-${SHA_TAG}"
+            test "$(crane digest "index.docker.io/${IMAGE_NAME}:2022-${SHA_TAG}")" = "${DIG_2022}"
           fi
 
           {
@@ -504,19 +522,28 @@ jobs:
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
         run: |
           set -euo pipefail
+          cosign_retry() {
+            local _a
+            for _a in 1 2 3; do
+              "$@" && return 0
+              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
+              sleep 5
+            done
+            return 1
+          }
           REGISTRIES=("ghcr.io/${IMAGE_NAME}")
           if [ "$HUB_ENABLED" = "true" ]; then
             REGISTRIES+=("index.docker.io/${IMAGE_NAME}")
           fi
 
           for reg in "${REGISTRIES[@]}"; do
-            cosign sign --yes "${reg}@${DIG_2025}"
-            cosign attest --yes --predicate .ci-in/track-artifacts-2025/sbom-2025.spdx.json --type spdxjson "${reg}@${DIG_2025}"
-            cosign attest --yes --predicate .ci-in/track-artifacts-2025/sbom-2025.cdx.json --type cyclonedx "${reg}@${DIG_2025}"
+            cosign_retry cosign sign --yes "${reg}@${DIG_2025}"
+            cosign_retry cosign attest --yes --predicate .ci-in/track-artifacts-2025/sbom-2025.spdx.json --type spdxjson "${reg}@${DIG_2025}"
+            cosign_retry cosign attest --yes --predicate .ci-in/track-artifacts-2025/sbom-2025.cdx.json --type cyclonedx "${reg}@${DIG_2025}"
 
-            cosign sign --yes "${reg}@${DIG_2022}"
-            cosign attest --yes --predicate .ci-in/track-artifacts-2022/sbom-2022.spdx.json --type spdxjson "${reg}@${DIG_2022}"
-            cosign attest --yes --predicate .ci-in/track-artifacts-2022/sbom-2022.cdx.json --type cyclonedx "${reg}@${DIG_2022}"
+            cosign_retry cosign sign --yes "${reg}@${DIG_2022}"
+            cosign_retry cosign attest --yes --predicate .ci-in/track-artifacts-2022/sbom-2022.spdx.json --type spdxjson "${reg}@${DIG_2022}"
+            cosign_retry cosign attest --yes --predicate .ci-in/track-artifacts-2022/sbom-2022.cdx.json --type cyclonedx "${reg}@${DIG_2022}"
           done
 
       - name: Attest SLSA Build L3 provenance (GHCR 2025)
@@ -549,6 +576,57 @@ jobs:
           subject-digest: ${{ steps.tags.outputs.digest_2022 }}
           push-to-registry: true
 
+      - name: Verify Cosign OIDC signatures and promote public tags (GHCR + Docker Hub)
+        shell: bash
+        env:
+          V2025: ${{ needs.resolve.outputs.mssql_2025_short }}
+          V2022: ${{ needs.resolve.outputs.mssql_2022_short }}
+          DATE_2025: ${{ steps.tags.outputs.date_tag_2025 }}
+          DATE_2022: ${{ steps.tags.outputs.date_tag_2022 }}
+          DIG_2025: ${{ steps.tags.outputs.digest_2025 }}
+          DIG_2022: ${{ steps.tags.outputs.digest_2022 }}
+          HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
+        run: |
+          set -euo pipefail
+          cosign_retry() {
+            local _a
+            for _a in 1 2 3; do
+              "$@" && return 0
+              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
+              sleep 5
+            done
+            return 1
+          }
+          CERT_RE="^https://github\.com/${GITHUB_REPOSITORY}/\.github/workflows/daily\.yml@refs/heads/main$"
+          OIDC_ISSUER="https://token.actions.githubusercontent.com"
+
+          for d in "$DIG_2025" "$DIG_2022"; do
+            cosign_retry cosign verify --certificate-identity-regexp="${CERT_RE}" --certificate-oidc-issuer="${OIDC_ISSUER}" "ghcr.io/${IMAGE_NAME}@${d}" >/dev/null
+            if [ "$HUB_ENABLED" = "true" ]; then
+              cosign_retry cosign verify --certificate-identity-regexp="${CERT_RE}" --certificate-oidc-issuer="${OIDC_ISSUER}" "index.docker.io/${IMAGE_NAME}@${d}" >/dev/null
+            fi
+          done
+
+          for t in latest 2025-latest 2025 "${V2025}" "${DATE_2025}"; do
+            crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "$t"
+          done
+          for t in 2022-latest 2022 "${V2022}" "${DATE_2022}"; do
+            crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "$t"
+          done
+          test "$(crane digest "ghcr.io/${IMAGE_NAME}:latest")" = "${DIG_2025}"
+
+          if [ "$HUB_ENABLED" = "true" ]; then
+            for t in latest 2025-latest 2025 "${V2025}" "${DATE_2025}"; do
+              crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2025}" "$t"
+            done
+            for t in 2022-latest 2022 "${V2022}" "${DATE_2022}"; do
+              crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2022}" "$t"
+            done
+            test "$(crane digest "index.docker.io/${IMAGE_NAME}:latest")" = "${DIG_2025}"
+            test "$(crane digest "index.docker.io/${IMAGE_NAME}:2022-latest")" = "${DIG_2022}"
+          fi
+          echo "==> Promoted verified SQL Server 2025 & 2022 tags on GHCR and Docker Hub."
+
       - name: Mirror identical signed digests to GitLab Container Registry
         shell: bash
         env:
@@ -565,7 +643,7 @@ jobs:
           SHA_TAG="sha-${GITHUB_SHA::7}"
           bash .github/scripts/mirror-registries.sh \
             --spec "mssql-fts|${DIG_2025}|latest,2025-latest,2025,${V2025},${TAG_2025},${SHA_TAG}" \
-            --spec "mssql-fts|${DIG_2022}|2022-latest,2022,${V2022},${TAG_2022}"
+            --spec "mssql-fts|${DIG_2022}|2022-latest,2022,${V2022},${TAG_2022},2022-${SHA_TAG}"
 
       - name: Prepare release assets, checksums, and Cosign blob signature
         shell: bash
@@ -662,6 +740,13 @@ jobs:
           DIG_2025: ${{ steps.tags.outputs.digest_2025 }}
           DIG_2022: ${{ steps.tags.outputs.digest_2022 }}
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
+          RESOLVED_MSSQL_2025_SHORT: ${{ needs.resolve.outputs.mssql_2025_short }}
+          RESOLVED_MSSQL_2025_FULL: ${{ needs.resolve.outputs.mssql_2025_full }}
+          RESOLVED_MSSQL_2022_FULL: ${{ needs.resolve.outputs.mssql_2022_full }}
+          RESOLVED_MSSQL_TOOLS18_VERSION: ${{ needs.resolve.outputs.mssql_tools18_version }}
+          RESOLVED_UBUNTU_2404_DIGEST: ${{ needs.resolve.outputs.ubuntu_2404_digest }}
+          RESOLVED_BUILD_DATE_ISO: ${{ needs.resolve.outputs.build_date_iso }}
+          RESOLVED_CREATED: ${{ needs.resolve.outputs.created }}
         run: |
           set -euo pipefail
           OS_2025="$(jq -r '.os_pretty' .ci-in/track-artifacts-2025/track-meta-2025.json)"
@@ -684,15 +769,15 @@ jobs:
             --arg image "${IMAGE_NAME}" \
             --arg upstream_name "Microsoft SQL Server + Full-Text Search (runtime-fetched)" \
             --arg upstream_license "Proprietary-EULA" \
-            --arg v2025_short "${{ needs.resolve.outputs.mssql_2025_short }}" \
-            --arg v2025_full "${{ needs.resolve.outputs.mssql_2025_full }}" \
-            --arg v2022_full "${{ needs.resolve.outputs.mssql_2022_full }}" \
-            --arg tools18 "${{ needs.resolve.outputs.mssql_tools18_version }}" \
+            --arg v2025_short "${RESOLVED_MSSQL_2025_SHORT}" \
+            --arg v2025_full "${RESOLVED_MSSQL_2025_FULL}" \
+            --arg v2022_full "${RESOLVED_MSSQL_2022_FULL}" \
+            --arg tools18 "${RESOLVED_MSSQL_TOOLS18_VERSION}" \
             --arg os_2025 "${OS_2025}" \
             --arg os_2022 "${OS_2022}" \
-            --arg base_digest "${{ needs.resolve.outputs.ubuntu_2404_digest }}" \
-            --arg build_date "${{ needs.resolve.outputs.build_date_iso }}" \
-            --arg built_at_utc "${{ needs.resolve.outputs.created }}" \
+            --arg base_digest "${RESOLVED_UBUNTU_2404_DIGEST}" \
+            --arg build_date "${RESOLVED_BUILD_DATE_ISO}" \
+            --arg built_at_utc "${RESOLVED_CREATED}" \
             --arg hub_2025 "${HUB_2025}" \
             --arg ghcr_2025 "${GHCR_2025}" \
             --arg hub_2022 "${HUB_2022}" \
