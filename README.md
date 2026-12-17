@@ -10,6 +10,7 @@
 
 [![Trivy + Grype CVEs](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fmssql-fts%2Fcves.json&logo=trivy&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker/security/code-scanning)
 [![Supply Chain: Cosign + SLSA L3 + SBOM](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fmssql-fts%2Fsupply-chain.json)](https://github.com/dgcosenza/mssql-fts-docker/attestations)
+[![Rootless Runtime](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fmssql-fts%2Frootless.json&logo=linux&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker/blob/main/Dockerfile)
 [![SBOM: SPDX + CycloneDX](https://img.shields.io/badge/SBOM-SPDX%20%2B%20CycloneDX-0A7BBB?logo=spdx&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker/releases/latest)
 [![Base OS](https://img.shields.io/badge/base-Ubuntu%2024.04%20LTS-E95420?logo=ubuntu&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker/blob/main/Dockerfile)
 [![Architectures](https://img.shields.io/badge/arch-amd64-007ec6?logo=linux&logoColor=white)](https://github.com/dgcosenza/mssql-fts-docker#supported-architectures)
