@@ -10,6 +10,22 @@ Maintained by **Daniel G. Cosenza from FNX Labs**.
 
 <!-- changelog:auto -->
 
+## [17.0.5075.4] — 2026-12-18
+
+### Automated Daily Build
+- Verified components: 2025 Track Base OS `Ubuntu 24.04 (noble)`, 2025 Track Tested CU (runtime-fetched) `17.0.5075.4-4`, 2022 Track Base OS `Ubuntu 22.04 (jammy)`, 2022 Track Tested CU (runtime-fetched) `16.0.4335.5-4`, Client Tools (runtime-fetched) `mssql-tools18 18.7.1.1-1`, Proprietary Binaries in Published Image `None (0)`.
+- Upstream status:
+  - **SQL Server 2025 + FTS (runtime-fetched):** `17.0.5075.4` -> `17.0.5075.4` (APT package `17.0.5075.4-4`, Ubuntu 24.04 LTS)
+  - **SQL Server 2022 + FTS (runtime-fetched):** `16.0.4335.5` (APT package `16.0.4335.5-4`, Ubuntu 22.04 LTS)
+  - **mssql-tools18 (runtime-fetched):** `18.7.1.1-1`
+  - **Primary track version changed:** `no`
+  - **Proprietary binaries in published image:** `None (0)` — packages are downloaded and GPG-verified at container startup after `ACCEPT_EULA=Y`.
+- CVEs resolved since previous scan: `CVE-2026-150246`.
+- Published 2025/latest digest (Docker Hub + GHCR + GitLab): `dgcosenza/mssql-fts@sha256:67d1964c3d469f1a7a62fec1a6226d5de565db50383b72633a5bfd2e936460aa` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+- Published 2022-latest digest (Docker Hub + GHCR + GitLab): `dgcosenza/mssql-fts@sha256:a30b0cd0685758b1c439b91ff0c2138a261a2fa25d656ddf633d41f335db96fc`.
+
+---
+
 ## [17.0.5075.4] — 2026-12-17
 
 ### Automated Daily Build
