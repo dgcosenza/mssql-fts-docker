@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-Proprietary--EULA-orange?logo=opensourceinitiative&logoColor=white)](https://www.microsoft.com/licensing/product-terms)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/mssql-fts-docker?logo=github)](https://github.com/dgcosenza/mssql-fts-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper** for **Microsoft SQL Server Database Engine (2025 & 2022) with Full-Text Search (`mssql-server-fts`)** and `mssql-tools18`, featuring `tini` PID 1, GPG-verified startup installation directly from `packages.microsoft.com`, non-root execution (`mssql`, UID `10001`, GID `0`), and a leak-free `sqlcmd` healthcheck — maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -91,6 +92,8 @@ Identical signed OCI digests are published to **Docker Hub** (`dgcosenza/mssql-f
 | `16.0.x` (e.g. `16.0.4325.4`) | SQL Server 2022 / Ubuntu 22.04 LTS | Moving | Latest verified build smoke-tested against that SQL Server 2022 CU. |
 | `16.0.x-<YYYYMMDD>` | SQL Server 2022 / Ubuntu 22.04 LTS | **Immutable** | Date-stamped daily wrapper build for SQL Server 2022. |
 | `15.0.4510.2-20261121`, `15.0.4375.4-20240716` | Legacy SQL Server 2019 / EOL Ubuntu 20.04 | **Frozen / Deprecated** | Preserved historical tags only; no longer updated. |
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than a moving tag:
 
