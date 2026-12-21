@@ -24,13 +24,13 @@
     "Proprietary Binaries in Published Image": "None (0)"
   },
   "base_image": "ubuntu:24.04",
-  "base_digest": "sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18",
-  "build_date": "2026-12-20",
-  "built_at_utc": "2026-12-20T11:06:09Z",
-  "image_digest": "dgcosenza/mssql-fts@sha256:b474ed56df535ab37a40966037f229ad1671dbb120d508c381d773f97bb6cc7f",
-  "ghcr_digest": "ghcr.io/dgcosenza/mssql-fts@sha256:b474ed56df535ab37a40966037f229ad1671dbb120d508c381d773f97bb6cc7f",
-  "image_digest_2022": "dgcosenza/mssql-fts@sha256:24ff7df4dcdad9f0eaeb870598b8753de6e898a8ced1af5d2f19069e376b1a2c",
-  "ghcr_digest_2022": "ghcr.io/dgcosenza/mssql-fts@sha256:24ff7df4dcdad9f0eaeb870598b8753de6e898a8ced1af5d2f19069e376b1a2c",
+  "base_digest": "sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09",
+  "build_date": "2026-12-21",
+  "built_at_utc": "2026-12-21T13:28:21Z",
+  "image_digest": "dgcosenza/mssql-fts@sha256:22cbcdd6f208b8f57c9f205774103cfb104854e907421d8977bfc6971589141f",
+  "ghcr_digest": "ghcr.io/dgcosenza/mssql-fts@sha256:22cbcdd6f208b8f57c9f205774103cfb104854e907421d8977bfc6971589141f",
+  "image_digest_2022": "dgcosenza/mssql-fts@sha256:edfa045e38c4084e6f915361adf544d054f0df2e9b3aea592e64eee026874e23",
+  "ghcr_digest_2022": "ghcr.io/dgcosenza/mssql-fts@sha256:edfa045e38c4084e6f915361adf544d054f0df2e9b3aea592e64eee026874e23",
   "fixable_critical_high": 0,
   "unfixed_cves": []
 }
