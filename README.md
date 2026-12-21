@@ -60,12 +60,12 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 | Architectures | `linux/amd64` |
 | Uncompressed size (per track) | `2025: 37.8 MB, 2022: 37.7 MB` |
 | Last verified build (UTC) | `2026-12-21` |
-| Published digest (`latest` / `2025-latest`) | `dgcosenza/mssql-fts@sha256:22cbcdd6f208b8f57c9f205774103cfb104854e907421d8977bfc6971589141f` |
-| GHCR mirror (`latest` / `2025-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:22cbcdd6f208b8f57c9f205774103cfb104854e907421d8977bfc6971589141f` |
-| GitLab mirror (`latest` / `2025-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:22cbcdd6f208b8f57c9f205774103cfb104854e907421d8977bfc6971589141f` |
-| Published digest (`2022-latest`) | `dgcosenza/mssql-fts@sha256:edfa045e38c4084e6f915361adf544d054f0df2e9b3aea592e64eee026874e23` |
-| GHCR mirror (`2022-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:edfa045e38c4084e6f915361adf544d054f0df2e9b3aea592e64eee026874e23` |
-| GitLab mirror (`2022-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:edfa045e38c4084e6f915361adf544d054f0df2e9b3aea592e64eee026874e23` |
+| Published digest (`latest` / `2025-latest`) | `dgcosenza/mssql-fts@sha256:c0665cab1f9462aeebf3d63da799b80992fadbbce4c9300ea45fe7423cf1b25c` |
+| GHCR mirror (`latest` / `2025-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:c0665cab1f9462aeebf3d63da799b80992fadbbce4c9300ea45fe7423cf1b25c` |
+| GitLab mirror (`latest` / `2025-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:c0665cab1f9462aeebf3d63da799b80992fadbbce4c9300ea45fe7423cf1b25c` |
+| Published digest (`2022-latest`) | `dgcosenza/mssql-fts@sha256:82c4b1686bbafe3866e63b86cf9b7fe89c6cb6c355cfd4829de3b10a87d7e0ba` |
+| GHCR mirror (`2022-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:82c4b1686bbafe3866e63b86cf9b7fe89c6cb6c355cfd4829de3b10a87d7e0ba` |
+| GitLab mirror (`2022-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:82c4b1686bbafe3866e63b86cf9b7fe89c6cb6c355cfd4829de3b10a87d7e0ba` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (0 upstream-unfixed) |
 
