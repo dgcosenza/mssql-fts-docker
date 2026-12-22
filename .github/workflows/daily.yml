@@ -2,11 +2,24 @@ name: Daily MSSQL-FTS wrapper image
 
 on:
   schedule:
-    # Daily rebuild at 05:39 UTC
-    - cron: '39 5 * * *'
+    # Daily rebuild at 23:13 UTC
+    - cron: '13 23 * * *'
   push:
     branches:
       - main
+    paths-ignore:
+      - 'README.md'
+      - 'SECURITY.md'
+      - 'RETENTION.md'
+      - 'LICENSE'
+      - 'CHANGELOG.md'
+      - 'docs/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/gitleaks.yml'
+      - '.github/workflows/public-check.yml'
+      - '.github/workflows/scorecard.yml'
+      - '.github/workflows/static-security.yml'
+      - '.github/workflows/retention.yml'
   pull_request:
     branches:
       - main
@@ -163,6 +176,9 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: |
+            image=mirror.gcr.io/moby/buildkit:buildx-stable-1
 
       - name: Select track build arguments
         id: track_args
@@ -487,6 +503,21 @@ jobs:
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
         run: |
           set -euo pipefail
+          registry_retry() {
+            local _a _delay
+            for _a in 1 2 3 4; do
+              "$@" && return 0
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "registry op attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
+            done
+            return 1
+          }
           DIG_2025="$(jq -r '.digest' .ci-in/track-artifacts-2025/track-meta-2025.json)"
           DIG_2022="$(jq -r '.digest' .ci-in/track-artifacts-2022/track-meta-2022.json)"
           test -n "$DIG_2025" && test -n "$DIG_2022"
@@ -495,15 +526,15 @@ jobs:
           DATE_2025="${V2025}-${BDATE}"
           DATE_2022="${V2022}-${BDATE}"
 
-          crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "${SHA_TAG}"
-          crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "2022-${SHA_TAG}"
+          registry_retry crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "${SHA_TAG}"
+          registry_retry crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "2022-${SHA_TAG}"
 
           if [ "$HUB_ENABLED" = "true" ]; then
-            crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "index.docker.io/${IMAGE_NAME}:${SHA_TAG}"
-            test "$(crane digest "index.docker.io/${IMAGE_NAME}:${SHA_TAG}")" = "${DIG_2025}"
+            registry_retry crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "index.docker.io/${IMAGE_NAME}:${SHA_TAG}"
+            test "$(registry_retry crane digest "index.docker.io/${IMAGE_NAME}:${SHA_TAG}")" = "${DIG_2025}"
 
-            crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "index.docker.io/${IMAGE_NAME}:2022-${SHA_TAG}"
-            test "$(crane digest "index.docker.io/${IMAGE_NAME}:2022-${SHA_TAG}")" = "${DIG_2022}"
+            registry_retry crane copy "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "index.docker.io/${IMAGE_NAME}:2022-${SHA_TAG}"
+            test "$(registry_retry crane digest "index.docker.io/${IMAGE_NAME}:2022-${SHA_TAG}")" = "${DIG_2022}"
           fi
 
           {
@@ -523,11 +554,17 @@ jobs:
         run: |
           set -euo pipefail
           cosign_retry() {
-            local _a
-            for _a in 1 2 3; do
+            local _a _delay
+            for _a in 1 2 3 4; do
               "$@" && return 0
-              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
-              sleep 5
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "cosign attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
             done
             return 1
           }
@@ -588,12 +625,33 @@ jobs:
           HUB_ENABLED: ${{ steps.hub_auth.outputs.enabled }}
         run: |
           set -euo pipefail
-          cosign_retry() {
-            local _a
-            for _a in 1 2 3; do
+          registry_retry() {
+            local _a _delay
+            for _a in 1 2 3 4; do
               "$@" && return 0
-              echo "cosign attempt ${_a} failed; retrying in 5s..." >&2
-              sleep 5
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "registry op attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
+            done
+            return 1
+          }
+          cosign_retry() {
+            local _a _delay
+            for _a in 1 2 3 4; do
+              "$@" && return 0
+              case "$_a" in
+                1) _delay=15 ;;
+                2) _delay=45 ;;
+                3) _delay=90 ;;
+                *) return 1 ;;
+              esac
+              echo "cosign attempt ${_a} failed; retrying in ${_delay}s..." >&2
+              sleep "$_delay"
             done
             return 1
           }
@@ -608,22 +666,22 @@ jobs:
           done
 
           for t in latest 2025-latest 2025 "${V2025}" "${DATE_2025}"; do
-            crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "$t"
+            registry_retry crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2025}" "$t"
           done
           for t in 2022-latest 2022 "${V2022}" "${DATE_2022}"; do
-            crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "$t"
+            registry_retry crane tag "ghcr.io/${IMAGE_NAME}@${DIG_2022}" "$t"
           done
-          test "$(crane digest "ghcr.io/${IMAGE_NAME}:latest")" = "${DIG_2025}"
+          test "$(registry_retry crane digest "ghcr.io/${IMAGE_NAME}:latest")" = "${DIG_2025}"
 
           if [ "$HUB_ENABLED" = "true" ]; then
             for t in latest 2025-latest 2025 "${V2025}" "${DATE_2025}"; do
-              crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2025}" "$t"
+              registry_retry crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2025}" "$t"
             done
             for t in 2022-latest 2022 "${V2022}" "${DATE_2022}"; do
-              crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2022}" "$t"
+              registry_retry crane tag "index.docker.io/${IMAGE_NAME}@${DIG_2022}" "$t"
             done
-            test "$(crane digest "index.docker.io/${IMAGE_NAME}:latest")" = "${DIG_2025}"
-            test "$(crane digest "index.docker.io/${IMAGE_NAME}:2022-latest")" = "${DIG_2022}"
+            test "$(registry_retry crane digest "index.docker.io/${IMAGE_NAME}:latest")" = "${DIG_2025}"
+            test "$(registry_retry crane digest "index.docker.io/${IMAGE_NAME}:2022-latest")" = "${DIG_2022}"
           fi
           echo "==> Promoted verified SQL Server 2025 & 2022 tags on GHCR and Docker Hub."
 
