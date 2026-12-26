@@ -9,6 +9,30 @@ import pathlib
 import re
 import urllib.request
 
+import time as _retry_time
+import urllib.error as _retry_urlerr
+import urllib.request as _retry_urlreq
+
+def _urlopen_retry(req, timeout=30, attempts=4):
+    delays = (5, 15, 30)
+    last_exc = None
+    for idx in range(attempts):
+        try:
+            return _retry_urlreq.urlopen(req, timeout=timeout)
+        except _retry_urlerr.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and idx + 1 < attempts:
+                _retry_time.sleep(delays[min(idx, len(delays) - 1)])
+                continue
+            raise
+        except (_retry_urlerr.URLError, TimeoutError, OSError) as exc:
+            last_exc = exc
+            if idx + 1 < attempts:
+                _retry_time.sleep(delays[min(idx, len(delays) - 1)])
+                continue
+            raise
+    raise last_exc
+
 
 def version_key(ver: str) -> list[int | str]:
     return [int(p) if p.isdigit() else p for p in re.split(r"([0-9]+)", ver)]
@@ -16,7 +40,7 @@ def version_key(ver: str) -> list[int | str]:
 
 def latest_deb_version(packages_gz_url: str, pkg_name: str) -> str:
     req = urllib.request.Request(packages_gz_url, headers={"User-Agent": "dgcosenza-mssql-fts-ci"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with _urlopen_retry(req, timeout=30) as resp:
         raw = gzip.decompress(resp.read()).decode("utf-8", errors="replace")
     versions: list[str] = []
     cur_pkg = ""
@@ -38,7 +62,7 @@ def hub_digest(tag: str) -> str:
         f"https://hub.docker.com/v2/repositories/library/ubuntu/tags/{tag}",
         headers={"User-Agent": "dgcosenza-mssql-fts-ci"},
     )
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with _urlopen_retry(req, timeout=30) as resp:
         return (json.loads(resp.read().decode("utf-8")).get("digest") or "").strip()
 
 
