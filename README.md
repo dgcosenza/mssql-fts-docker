@@ -59,13 +59,13 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 | Proprietary Binaries in Published Image | `None (0)` |
 | Architectures | `linux/amd64` |
 | Uncompressed size (per track) | `2025: 37.8 MB, 2022: 37.7 MB` |
-| Last verified build (UTC) | `2026-12-27` |
-| Published digest (`latest` / `2025-latest`) | `dgcosenza/mssql-fts@sha256:67cbe047dfba0d77fdc1852e0b16e519de9f8cc9d7d033e66cfe2d6c684a4789` |
-| GHCR mirror (`latest` / `2025-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:67cbe047dfba0d77fdc1852e0b16e519de9f8cc9d7d033e66cfe2d6c684a4789` |
-| GitLab mirror (`latest` / `2025-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:67cbe047dfba0d77fdc1852e0b16e519de9f8cc9d7d033e66cfe2d6c684a4789` |
-| Published digest (`2022-latest`) | `dgcosenza/mssql-fts@sha256:8d6b7f090d73085e7cd00b91dbf6940311e330bf92d9b6a6f6218daf4f7d928d` |
-| GHCR mirror (`2022-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:8d6b7f090d73085e7cd00b91dbf6940311e330bf92d9b6a6f6218daf4f7d928d` |
-| GitLab mirror (`2022-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:8d6b7f090d73085e7cd00b91dbf6940311e330bf92d9b6a6f6218daf4f7d928d` |
+| Last verified build (UTC) | `2026-12-28` |
+| Published digest (`latest` / `2025-latest`) | `dgcosenza/mssql-fts@sha256:704ff6c7022e5ae61635d3391d0cd8b869ed4ef1a758b3ccf84e8e5f43a588d3` |
+| GHCR mirror (`latest` / `2025-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:704ff6c7022e5ae61635d3391d0cd8b869ed4ef1a758b3ccf84e8e5f43a588d3` |
+| GitLab mirror (`latest` / `2025-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:704ff6c7022e5ae61635d3391d0cd8b869ed4ef1a758b3ccf84e8e5f43a588d3` |
+| Published digest (`2022-latest`) | `dgcosenza/mssql-fts@sha256:8ec68df23b41fb2c2c53ae5fc16458ef2ebbdbf587ad5f452cc61642f2aaa371` |
+| GHCR mirror (`2022-latest`) | `ghcr.io/dgcosenza/mssql-fts@sha256:8ec68df23b41fb2c2c53ae5fc16458ef2ebbdbf587ad5f452cc61642f2aaa371` |
+| GitLab mirror (`2022-latest`) | `registry.gitlab.com/dgcosenza/containers/mssql-fts@sha256:8ec68df23b41fb2c2c53ae5fc16458ef2ebbdbf587ad5f452cc61642f2aaa371` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (0 upstream-unfixed) |
 
