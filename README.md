@@ -31,7 +31,9 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
-A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper** for **Microsoft SQL Server Database Engine (2025 & 2022) with Full-Text Search (`mssql-server-fts`)** and `mssql-tools18`, featuring `tini` PID 1, GPG-verified startup installation directly from `packages.microsoft.com`, non-root execution (`mssql`, UID `10001`, GID `0`), and a leak-free `sqlcmd` healthcheck — maintained by **Daniel G. Cosenza from FNX Labs**.
+> **What it is for (Databases & Caches):** License-compliant runtime wrapper that fetches and runs Microsoft SQL Server (2025/2022) with Full-Text Search enabled for enterprise SQL workloads and linguistic indexing.
+
+A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper** for **Microsoft SQL Server Database Engine (2025 & 2022) with Full-Text Search (`mssql-server-fts`)** and `mssql-tools18`, featuring `tini` PID 1, GPG-verified startup installation directly from `packages.microsoft.com`, non-root execution (`mssql`, UID `10001`, GID `0`), and a leak-free `sqlcmd` healthcheck - maintained by **Daniel G. Cosenza from FNX Labs**.
 
 *(Note: This image runs the **Microsoft SQL Server Database Engine** with Full-Text Search enabled, not SQL Server Management Studio / SSMS.)*
 
@@ -39,12 +41,11 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/mssql-fts`](https://github.com/dgcosenza/mssql-fts-docker/pkgs/container/mssql-fts) (identical signed digest per track)
 - **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/mssql-fts`](https://gitlab.com/dgcosenza/containers/container_registry/13089869) (identical signed digest)
 - **Source Repository:** [`dgcosenza/mssql-fts-docker`](https://github.com/dgcosenza/mssql-fts-docker)
-- **Upstream Software:** [Microsoft SQL Server on Linux](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-overview) (`Proprietary` — fetched directly by end users from `packages.microsoft.com` after accepting the EULA, **not** bundled)
+- **Upstream Software:** [Microsoft SQL Server on Linux](https://learn.microsoft.com/en-us/sql/linux/sql-server-linux-overview) (`Proprietary` - fetched directly by end users from `packages.microsoft.com` after accepting the EULA, **not** bundled)
 
 > **Licensing & Redistribution Notice:** Microsoft Software License Terms for SQL Server prohibit third-party public redistribution of proprietary SQL Server binaries ("You may not publish the software for others to copy"). **This published image contains zero Microsoft proprietary binaries** (strictly asserted in CI on every build). At container startup, only after the user explicitly sets `ACCEPT_EULA=Y`, the entrypoint verifies Microsoft's pinned GPG signing key (`BC528686B50D79E339D3721CEB3E94ADBE1229CF`), fetches official `mssql-server`, `mssql-server-fts`, and `mssql-tools18` packages directly from `https://packages.microsoft.com`, caches the verified `.deb` files under `/var/opt/mssql/.apt-cache`, drops privileges via `setpriv` to `mssql` (`10001:0`), and launches `/opt/mssql/bin/sqlservr`.
 
 > **Breaking Change Notice (SQL Server 2019 -> 2025 / 2022):** Earlier builds of `dgcosenza/mssql-fts:latest` bundled SQL Server 2019 (`15.0.x`) on Ubuntu 20.04 (`focal`). Ubuntu 20.04 reached standard EOL in May 2025 and Microsoft never published SQL Server 2019 repositories for Ubuntu 22.04 or 24.04. Starting `2026-11-25`, `latest` tracks **SQL Server 2025 (`2025-latest`, Ubuntu 24.04 LTS)** and a separate **`2022-latest` (`16.0.x`, Ubuntu 22.04 LTS)** track is also maintained daily. Historical `15.0.4510.2-20261121` and `15.0.4375.4-20240716` tags remain preserved on Docker Hub for legacy rollback.
-
 
 ## Current Versions
 
@@ -74,9 +75,8 @@ A hardened, license-compliant **Ubuntu LTS zero-binary runtime-installer wrapper
 - **SQL Server 2022 + FTS (runtime-fetched):** `16.0.4335.5` (APT package `16.0.4335.5-4`, Ubuntu 22.04 LTS)
 - **mssql-tools18 (runtime-fetched):** `18.7.1.1-1`
 - **Primary track version changed:** `no`
-- **Proprietary binaries in published image:** `None (0)` — packages are downloaded and GPG-verified at container startup after `ACCEPT_EULA=Y`.
+- **Proprietary binaries in published image:** `None (0)` - packages are downloaded and GPG-verified at container startup after `ACCEPT_EULA=Y`.
 <!-- versions:end -->
-
 
 ## Supported Tags & Tag Policy
 
@@ -93,7 +93,7 @@ Identical signed OCI digests are published to **Docker Hub** (`dgcosenza/mssql-f
 | `16.0.x-<YYYYMMDD>` | SQL Server 2022 / Ubuntu 22.04 LTS | **Immutable** | Date-stamped daily wrapper build for SQL Server 2022. |
 | `15.0.4510.2-20261121`, `15.0.4375.4-20240716` | Legacy SQL Server 2019 / EOL Ubuntu 20.04 | **Frozen / Deprecated** | Preserved historical tags only; no longer updated. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by immutable registry digest rather than a moving tag:
 
@@ -105,7 +105,6 @@ image: ghcr.io/dgcosenza/mssql-fts:2025-latest@sha256:<digest>
 image: registry.gitlab.com/dgcosenza/containers/mssql-fts:2025-latest@sha256:<digest>
 ```
 
-
 ## Supported Architectures
 
 | Architecture | Status | Reason |
@@ -113,12 +112,11 @@ image: registry.gitlab.com/dgcosenza/containers/mssql-fts:2025-latest@sha256:<di
 | `linux/amd64` | **Published & natively tested** | Built, verified zero proprietary binaries, end-to-end smoke-tested with live `packages.microsoft.com` installation + Full-Text Search `CONTAINS` query, Dive-gated, Syft/Trivy/Grype-scanned, and Cosign-signed. |
 | `linux/arm64` | **Not supported upstream** | Microsoft does not publish Linux `arm64` packages for `mssql-server` or `mssql-server-fts` (`packages.microsoft.com` `binary-arm64` indexes are empty). |
 
-
 ## Quick Start
 
 ### SA Password Complexity
 
-`MSSQL_SA_PASSWORD` must be >=8 chars with >=3 of: uppercase, lowercase, digits, symbols. Supply it via a `chmod 600` `.env` file or `MSSQL_SA_PASSWORD_FILE` Docker secret — never hardcode it.
+`MSSQL_SA_PASSWORD` must be >=8 chars with >=3 of: uppercase, lowercase, digits, symbols. Supply it via a `chmod 600` `.env` file or `MSSQL_SA_PASSWORD_FILE` Docker secret - never hardcode it.
 
 ### Docker CLI
 
@@ -190,7 +188,6 @@ docker exec -e SQLCMDPASSWORD="${MSSQL_SA_PASSWORD}" mssql-fts \
 
 Expected output: `1`.
 
-
 ## Configuration
 
 ### Environment Variables
@@ -198,8 +195,8 @@ Expected output: `1`.
 | Variable | Description | Default |
 | --- | --- | --- |
 | `ACCEPT_EULA` | Must be `Y` to accept the Microsoft SQL Server EULA and permit runtime package retrieval | `""` (required) |
-| `MSSQL_SA_PASSWORD` | Strong `sa` login password (never commit or use trivial strings) | — (required unless `MSSQL_SA_PASSWORD_FILE` is set) |
-| `MSSQL_SA_PASSWORD_FILE` | Path to a mounted secret file containing the `sa` password | — |
+| `MSSQL_SA_PASSWORD` | Strong `sa` login password (never commit or use trivial strings) | - (required unless `MSSQL_SA_PASSWORD_FILE` is set) |
+| `MSSQL_SA_PASSWORD_FILE` | Path to a mounted secret file containing the `sa` password | - |
 | `MSSQL_PID` | SQL Server edition (`Developer`, `Express`, `Evaluation`, `Standard`, `Enterprise`, or product key) | `Developer` |
 | `MSSQL_TCP_PORT` | TCP port SQL Server listens on | `1433` |
 | `MSSQL_RPC_PORT` | RPC endpoint mapper port | `135` |
@@ -219,7 +216,6 @@ Expected output: `1`.
 
 The entrypoint runs briefly as `root` on first start solely to install GPG-verified `mssql-server`, `mssql-server-fts`, and `mssql-tools18` packages and normalize `/var/opt/mssql` ownership to `10001:0`, then drops privileges via `setpriv` to non-root **`mssql` (`UID=10001`, `GID=0`)** before `exec`ing `/opt/mssql/bin/sqlservr` under `tini`.
 
-
 ## Healthcheck
 
 ```bash
@@ -228,14 +224,12 @@ The entrypoint runs briefly as `root` on first start solely to install GPG-verif
 
 Runs `/opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1,${MSSQL_TCP_PORT} -U sa -C -l 5 -t 5 -b -h -1 -Q "SET NOCOUNT ON; SELECT 1"`. The SA password is read at runtime from `MSSQL_SA_PASSWORD` (or `MSSQL_SA_PASSWORD_FILE`) and exported solely via `SQLCMDPASSWORD` so credentials never appear in `ps` / `/proc` arguments.
 
-
 ## Upgrade and Migration from SQL Server 2019 (`15.0.x`)
 
 1. Take a full native SQL Server backup (`.bak`) of every user database before upgrading major versions. Database format upgrades (2019 -> 2022 or 2025) are one-way.
 2. Ensure the container has outbound HTTPS access to `packages.microsoft.com` and Ubuntu archive mirrors on initial startup so GPG-verified packages can be installed and cached in `/var/opt/mssql/.apt-cache`.
 3. Choose `dgcosenza/mssql-fts:2022-latest` (SQL Server 2022 on Ubuntu 22.04 LTS) or `dgcosenza/mssql-fts:2025-latest` / `latest` (SQL Server 2025 on Ubuntu 24.04 LTS).
 4. Replace any legacy `SA_PASSWORD` with `MSSQL_SA_PASSWORD` (or `MSSQL_SA_PASSWORD_FILE`) sourced from a secure secret store.
-
 
 ## Supply-Chain Verification
 
@@ -270,7 +264,6 @@ cosign verify-attestation \
 gh attestation verify oci://ghcr.io/dgcosenza/mssql-fts:latest --owner dgcosenza
 ```
 
-
 ## Security
 
 - **Preflight gates:** Every push and pull request runs **Hadolint** (blocking on warning+), **Gitleaks** secret scanning across full git history, and **public-content/attribution** checks.
@@ -279,7 +272,6 @@ gh attestation verify oci://ghcr.io/dgcosenza/mssql-fts:latest --owner dgcosenza
 - **Upstream runtime note:** Because SQL Server packages are fetched directly from `packages.microsoft.com` at runtime, any vulnerabilities inside Microsoft's closed-source SQL Server binaries (such as Go runtime CVEs inside Microsoft's `launchpadd`/`setnetbr` helpers) are patched automatically as soon as Microsoft publishes updated Cumulative Updates (CUs).
 - **Dependency automation:** Renovate (`renovate.json`) pins base image digests and GitHub Action commit SHAs; Dependabot security alerts and OpenSSF Scorecard monitoring are enabled.
 - See [`SECURITY.md`](https://github.com/dgcosenza/mssql-fts-docker/blob/main/SECURITY.md) for responsible disclosure.
-
 
 ## Build Locally
 
@@ -296,7 +288,6 @@ docker buildx build --platform linux/amd64 --load \
   -t dgcosenza/mssql-fts:2022-local .
 ```
 
-
 ## Update Policy
 
 [`.github/workflows/daily.yml`](https://github.com/dgcosenza/mssql-fts-docker/blob/main/.github/workflows/daily.yml) runs automatically every day at **05:39 UTC**, on pushes to `main`, on pull requests (verification only), and via `workflow_dispatch`:
@@ -307,7 +298,6 @@ docker buildx build --platform linux/amd64 --load \
 4. **Publish & attest:** Mirrors identical signed digests for `2025` and `2022` tracks to GHCR, Docker Hub, and GitLab Container Registry; Cosign OIDC signatures + SBOM attestations + SLSA L3 + signed GitHub Release.
 5. **Docs sync & alerts:** Bot-updates `versions.json`, README versions, `CHANGELOG.md`, and Docker Hub overview; manages a single `ci-failure` issue.
 
-
 ## Design Decisions
 
 - **Zero-binary runtime wrapper:** Complies with Microsoft License Terms (no binary redistribution); installs GPG-verified packages at startup after `ACCEPT_EULA=Y`.
@@ -315,13 +305,12 @@ docker buildx build --platform linux/amd64 --load \
 - **SQL Server 2025 & 2022 tracks:** Replaces EOL Ubuntu 20.04 / SQL Server 2019 (historical `15.0.x` tags remain frozen on Docker Hub).
 - **Squashed `FROM scratch` rootfs + `DL3008`:** Minimizes layers (`Dive >= 95%`) while daily `--no-cache` builds pull latest Ubuntu security patches.
 
-
 ## License
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, runtime wrapper scripts, healthcheck, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/mssql-fts-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Runtime-fetched upstream software — Microsoft SQL Server & Full-Text Search (`upstream: Proprietary-EULA`):** Proprietary software of Microsoft Corporation governed by the [Microsoft Software License Terms and Product Terms](https://www.microsoft.com/licensing/product-terms). **No Microsoft binaries are included or redistributed in this image**; end users explicitly accept the EULA (`ACCEPT_EULA=Y`) and download official GPG-verified packages directly from `packages.microsoft.com` at container startup.
+- **Container packaging, runtime wrapper scripts, healthcheck, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/mssql-fts-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Runtime-fetched upstream software - Microsoft SQL Server & Full-Text Search (`upstream: Proprietary-EULA`):** Proprietary software of Microsoft Corporation governed by the [Microsoft Software License Terms and Product Terms](https://www.microsoft.com/licensing/product-terms). **No Microsoft binaries are included or redistributed in this image**; end users explicitly accept the EULA (`ACCEPT_EULA=Y`) and download official GPG-verified packages directly from `packages.microsoft.com` at container startup.
 
 Full third-party notices are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/mssql-fts-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/mssql-fts-docker/blob/main/CHANGELOG.md).
 
